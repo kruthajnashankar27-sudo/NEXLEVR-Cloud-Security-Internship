@@ -179,7 +179,10 @@ However, analytics and contact forms may be necessary for a commercial small bus
 
 ## 8. Evidence
 
-Supporting screenshots of the PageSpeed Insights results and mobile responsiveness tests will be uploaded to this folder.
+The following PDF contains the PageSpeed Insights results
+and mobile responsiveness testing screenshots.
+
+[View Website Launch Checklist Evidence](NEXLEVR_Task_05_Website_Launch_Checklist_Evidence.pdf)
 
 ## 9. Lessons Learned
 
@@ -202,4 +205,4 @@ The assessment demonstrates the importance of checking security, usability, perf
 
 ## Project Status
 
-Website assessment completed. Evidence documentation pending.
+Website assessment and evidence documentation completed.
