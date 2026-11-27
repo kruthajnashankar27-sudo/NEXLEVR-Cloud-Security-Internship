@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cloud-based appointment booking system demonstration.">
+  <title>Cloud Booking System</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0b1220;
+      color: #f8fafc;
+      line-height: 1.6;
+    }
+
+    header {
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(135deg, #142b4d, #0b1220);
+    }
+
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      color: #7dd3fc;
+    }
+
+    .container {
+      max-width: 550px;
+      margin: 30px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: #1e293b;
+      padding: 25px;
+      border-radius: 15px;
+      border: 1px solid #334155;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #64748b;
+      border-radius: 8px;
+      background: #0f172a;
+      color: white;
+      font-size: 16px;
+      color-scheme: dark;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      margin-top: 25px;
+      border: none;
+      border-radius: 8px;
+      background: #0369a1;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #075985;
+    }
+
+    #message {
+      text-align: center;
+      margin-top: 15px;
+      color: #7dd3fc;
+    }
+
+    .notice {
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Cloud Booking System</h1>
+    <p>NEXLEVR Cloud Security Internship</p>
+    <p>Task 06 - Full-Stack Application</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+
+      <h2>Book an Appointment</h2>
+      <p>Select your preferred service and date.</p>
+
+      <p class="notice">
+        Demonstration project. Please use fictional
+        information for testing.
+      </p>
+
+      <form id="bookingForm">
+
+        <label for="name">Full Name</label>
+        <input type="text" id="name" name="name"
+               placeholder="Enter your name"
+               maxlength="100" required>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email"
+               placeholder="Enter your email"
+               maxlength="254" required>
+
+        <label for="date">Appointment Date</label>
+        <input type="date" id="date" name="date" required>
+
+        <label for="service">Select Service</label>
+        <select id="service" name="service" required>
+          <option value="">Choose a service</option>
+          <option value="Consultation">Consultation</option>
+          <option value="Technical Support">Technical Support</option>
+          <option value="Cloud Security Review">Cloud Security Review</option>
+          <option value="General Enquiry">General Enquiry</option>
+        </select>
+
+        <button type="submit">Book Appointment</button>
+
+      </form>
+
+      <p id="message" role="status"></p>
+
+    </section>
+  </main>
+
+  <footer>
+    Cloud Security Learning Project | 2026
+  </footer>
+
+  <script>
+    const form = document.getElementById("bookingForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      message.textContent =
+        "Form validated successfully. Database connection pending.";
+    });
+  </script>
+
+</body>
+</html>
