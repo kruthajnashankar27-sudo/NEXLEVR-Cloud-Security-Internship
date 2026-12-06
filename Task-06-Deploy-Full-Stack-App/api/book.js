@@ -48,7 +48,11 @@ module.exports = async function handler(req, res) {
     };
 
     if (!supabaseKey.startsWith("sb_secret_")) {
-      headers.Authorization = `Bearer ${supabaseKey}`;
+      headers: {
+  "apikey": supabaseKey,
+  "Content-Type": "application/json",
+  "Prefer": "return=minimal"
+},
     }
 
     const response = await fetch(
