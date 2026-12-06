@@ -1,4 +1,3 @@
-
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -42,16 +41,21 @@ module.exports = async function handler(req, res) {
       });
     }
 
+    const headers = {
+      "apikey": supabaseKey,
+      "Content-Type": "application/json",
+      "Prefer": "return=minimal"
+    };
+
+    if (!supabaseKey.startsWith("sb_secret_")) {
+      headers.Authorization = `Bearer ${supabaseKey}`;
+    }
+
     const response = await fetch(
-      `${supabaseUrl}/rest/v1/appointments`,
+      `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/appointments`,
       {
         method: "POST",
-        headers: {
-          "apikey": supabaseKey,
-          "Authorization": `Bearer ${supabaseKey}`,
-          "Content-Type": "application/json",
-          "Prefer": "return=minimal"
-        },
+        headers: headers,
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
@@ -61,23 +65,23 @@ module.exports = async function handler(req, res) {
       }
     );
 
-if (!response.ok) {
-  const details = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const details = await response.json().catch(() => ({}));
 
-  console.error("Supabase status:", response.status);
-  console.error("Supabase error code:", details.code);
+      console.error("Supabase status:", response.status);
+      console.error("Supabase error code:", details.code);
 
-  return res.status(500).json({
-    error: "Unable to save appointment"
-  });
-}}
+      return res.status(500).json({
+        error: "Unable to save appointment"
+      });
+    }
 
     return res.status(201).json({
       message: "Appointment booked successfully!"
     });
 
-} catch (error) {
-    console.error("Booking error:", error.name, error.message);
+  } catch (error) {
+    console.error("Booking error:", error.name);
     console.error("Error cause code:", error.cause?.code);
 
     return res.status(500).json({
