@@ -71,7 +71,10 @@ module.exports = async function handler(req, res) {
       message: "Appointment booked successfully!"
     });
 
-  } catch (error) {
+} catch (error) {
+    console.error("Booking error:", error.name, error.message);
+    console.error("Error cause code:", error.cause?.code);
+
     return res.status(500).json({
       error: "Internal server error"
     });
