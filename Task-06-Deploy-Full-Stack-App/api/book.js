@@ -61,11 +61,16 @@ module.exports = async function handler(req, res) {
       }
     );
 
-    if (!response.ok) {
-      return res.status(500).json({
-        error: "Unable to save appointment"
-      });
-    }
+if (!response.ok) {
+  const details = await response.json().catch(() => ({}));
+
+  console.error("Supabase status:", response.status);
+  console.error("Supabase error code:", details.code);
+
+  return res.status(500).json({
+    error: "Unable to save appointment"
+  });
+}}
 
     return res.status(201).json({
       message: "Appointment booked successfully!"
