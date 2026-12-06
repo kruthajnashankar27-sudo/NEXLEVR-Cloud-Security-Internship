@@ -1,3 +1,4 @@
+
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({
@@ -41,25 +42,15 @@ module.exports = async function handler(req, res) {
       });
     }
 
-    const headers = {
-      "apikey": supabaseKey,
-      "Content-Type": "application/json",
-      "Prefer": "return=minimal"
-    };
-
-    if (!supabaseKey.startsWith("sb_secret_")) {
-      headers: {
-  "apikey": supabaseKey,
-  "Content-Type": "application/json",
-  "Prefer": "return=minimal"
-},
-    }
-
     const response = await fetch(
-      `${supabaseUrl.replace(/\/+$/, "")}/rest/v1/appointments`,
+      `${supabaseUrl.trim().replace(/\/+$/, "")}/rest/v1/appointments`,
       {
         method: "POST",
-        headers: headers,
+        headers: {
+          "apikey": supabaseKey.trim(),
+          "Content-Type": "application/json",
+          "Prefer": "return=minimal"
+        },
         body: JSON.stringify({
           name: name.trim(),
           email: email.trim(),
